@@ -56,7 +56,7 @@ void main(){
  vec2 dotUV=mat2(.866,.5,-.5,.866)*p*122.;
  float dotmask=length(fract(dotUV)-.5);
  vec3 c=q.rgb;
- if(z>36.){
+ if(abs(z-40.)<.012){
   float hue=smoothstep(6.,8.,t)-smoothstep(13.,14.,t)+smoothstep(19.,20.,t)-smoothstep(27.,28.,t);
   vec3 lo=mix(vec3(.87,.085,.23),vec3(.15,.08,.39),hue);
   vec3 hi=mix(vec3(1.,.59,.095),vec3(.065,.86,.91),hue);
@@ -78,5 +78,11 @@ void main(){
   c=mix(c,vec3(.068,.028,.113),edge);
  }
  c*=1.04-.16*r*r;
+
+ float dt=t-32.02;
+ if(dt>=0.){
+  float flash=1.-smoothstep(.035,.17,dt);
+  c=mix(c,vec3(1.,.97,.77),flash);
+ }
  gl_FragColor=vec4(c,1);
 })");

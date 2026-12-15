@@ -74,4 +74,24 @@ Path('subs.ass').write_text(ass,encoding='utf8')
 Path('events.h').write_text('static const Drop drops[]={'+',\n'.join(items)+'};\n')
 print(len(items),'drops')
 buf=array.array('h',(int(max(-32760,min(32760,x*32767))) for x in fx))
+# Add the staged rocket landing and blast to the base sound effects.
+blast_rng = random.Random(2026)
+rumble = 0.0
+for sample in range(round(31.28 * rate), len(buf)):
+    time_since_impact = sample / rate - 32.02
+    noise = blast_rng.uniform(-1, 1)
+    rumble = 0.959 * rumble + 0.041 * noise
+    t = time_since_impact
+    if t < 0:
+        extra = (1 + t / 0.74) * (0.09 * math.sin(math.tau * (218 * t - 469 * t * t)) + 0.18 * rumble)
+    else:
+        pitch = 42 * t + 2 * (1 - math.exp(-19 * t))
+        burst = 0.38 * math.sin(math.tau * pitch) + 1.74 * rumble + 0.31 * noise * math.exp(-14 * t)
+        extra = burst * math.exp(-4 * t)
+        for echo in range(11):
+            elapsed = t - 0.11 - echo * 0.068
+            if elapsed > 0:
+                extra += 0.046 * math.sin((3100 + 681 * echo) * elapsed) * math.exp(-27 * elapsed)
+    buf[sample] = round(max(-32000, min(32000, buf[sample] + extra * 32767)))
+
 subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar','48000','-ac','1','-i','-','effects.wav'],input=buf.tobytes(),check=True)
