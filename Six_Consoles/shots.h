@@ -21,27 +21,27 @@ if(after>0){
  }
 }
 physical::scene(t,kick);
-float H=4.52f,cy=skull.y-.24f,cx=skull.x;
-if(t>=1.6f){H=7.25f;cy=2.7f;cx=-.49f;}
-if(t>=2.88f){H=10.9f;cx=0;cy=3.54f;}
-if(t>=7.4f){H=22.1f;cy=.26f;}
-if(t>=9.38f){H=26.2f;cy=.14f;}
-if(t>=13.57f){H=21.6f;cy=.54f;}
-if(t>=15.46f){H=21.6f;cy=1.51f;}
-if(t>=17.03f){H=13.8f;cy=2.67f;}
-if(t>=19.77f){H=21.3f;cy=4.13f;}
-if(t>=20.82f){H=28.4f;cy=5.87f;}
-if(t>=21.84f){H=34.f;cy=4.55f;}
-if(t>=23.16f){H=21.1f;cy=5.72f;}
-if(t>=25.75f){H=36.3f;cy=4.04f;}
-if(t>=28.91f){H=4.9f;cy=skull.y-.16f;cx=skull.x;}
-if(t>=31.28f){H=36;cy=5.3f;cx=0;}
+float cameraHeight=4.52f,cy=skull.y-.24f,cx=skull.x;
+if(t>=1.6f){cameraHeight=7.25f;cy=2.7f;cx=-.49f;}
+if(t>=2.88f){cameraHeight=10.9f;cx=0;cy=3.54f;}
+if(t>=7.4f){cameraHeight=22.1f;cy=.26f;}
+if(t>=9.38f){cameraHeight=26.2f;cy=.14f;}
+if(t>=13.57f){cameraHeight=21.6f;cy=.54f;}
+if(t>=15.46f){cameraHeight=21.6f;cy=1.51f;}
+if(t>=17.03f){cameraHeight=13.8f;cy=2.67f;}
+if(t>=19.77f){cameraHeight=21.3f;cy=4.13f;}
+if(t>=20.82f){cameraHeight=28.4f;cy=5.87f;}
+if(t>=21.84f){cameraHeight=34.f;cy=4.55f;}
+if(t>=23.16f){cameraHeight=21.1f;cy=5.72f;}
+if(t>=25.75f){cameraHeight=36.3f;cy=4.04f;}
+if(t>=28.91f){cameraHeight=4.9f;cy=skull.y-.16f;cx=skull.x;}
+if(t>=31.28f){cameraHeight=36;cy=5.3f;cx=0;}
 if(after>0){
  float reveal=physical::smooth01((after-.21f)/.54f);
- H=38-33.42f*reveal;cx=skull.x*reveal;cy=5.3f+(skull.y-.23f-5.3f)*reveal;
+ cameraHeight=38-33.42f*reveal;cx=skull.x*reveal;cy=5.3f+(skull.y-.23f-5.3f)*reveal;
  kick+=12*sinf(after*67)*expf(-5*after);
 }
 V target={cx+.073f*kick,cy+.11f*kick,0};
 if(after>0)target.z=skull.z*physical::smooth01((after-.21f)/.54f);
-V eye=target+V{2.9f*sinf(.86f*t),H*.22f,68};
-float focal=136.f/H*(1+.012f*kick);
+V eye=target+V{2.9f*sinf(.86f*t),cameraHeight*.22f,68};
+float focal=136.f/cameraHeight*(1+.012f*kick);
